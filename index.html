@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shubham Spares Stock</title>
+<meta name="claude:search" content="Stock register for a bike spare parts shop. Add parts with quantity, reduce stock from a photo of sold items or by tapping, and send a low-stock message on WhatsApp or email.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Hind:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div><h1>Shubham Spares</h1><p>Shop register: stock, sales and udhaar</p></div></header>
+<main><p class="m" id="status">Opening…</p>
+<nav id="nav"></nav>
+<div id="alert" hidden><strong id="lowText"></strong><div class="row" style="margin-top:8px"><a class="btn main" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" id="mail" target="_blank" rel="noopener">Send email</a></div></div>
+
+<section id="Home"><h2>Item stock</h2><p id="stockSum"></p><div class="sheet"><table><thead><tr><th>Item</th><th>Qty</th><th>Sell ₹</th><th>Status</th></tr></thead><tbody id="homeStock"></tbody></table></div>
+<h2>Sales graph</h2><div class="row" id="range"></div><p id="sum"></p><p class="m"><span class="key"></span>Sale<span class="key" style="background:var(--bar)"></span>Profit</p><div class="chart" id="chart"></div>
+<div class="sheet"><table><thead><tr><th>Day</th><th>Sale</th><th>Profit</th></tr></thead><tbody id="week"></tbody></table></div></section>
+
+<section id="Stock" hidden><h2>Add a part</h2>
+<form id="add" class="row"><input class="grow" id="name" placeholder="Part name" required><input type="number" id="qty" placeholder="Qty" min="0" required><input type="number" id="buy" placeholder="Buy ₹" min="0" step="any"><input type="number" id="sell" placeholder="Sell ₹" min="0" step="any"><label>Photo <input type="file" id="pic" accept="image/*"></label><button class="main">Add</button></form>
+<h2>Stock sheet</h2><input id="search" placeholder="Search parts" style="width:100%;margin-bottom:8px">
+<div class="sheet"><table><thead><tr><th>Photo</th><th>Part</th><th>Qty</th><th>Buy ₹</th><th>Sell ₹</th><th></th></tr></thead><tbody id="list"></tbody></table></div></section>
+
+<section id="Sales" hidden><div class="stats"><div>Sale today<b id="tS"></b></div><div>Profit<b id="tP"></b></div></div><p class="m" id="trend"></p>
+<h2>Today's sale report</h2><p id="repSum"></p><div class="sheet"><table><thead><tr><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Discount</th><th>Final ₹</th><th>Payment</th><th>Customer</th><th>Profit</th></tr></thead><tbody id="report"></tbody></table></div><p><button class="main" id="dl" hidden>Download report</button></p>
+<h2>Sale record</h2><div class="sheet"><table><thead><tr><th>When</th><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th>Payment</th><th></th></tr></thead><tbody id="hist"></tbody></table></div>
+</section>
+
+<section id="Bill" hidden><h2>Enter a sale</h2><form id="sale" class="row"><input class="grow" id="part" list="parts" placeholder="Item name" required><datalist id="parts"></datalist><input type="number" id="sq" min="1" value="1" required aria-label="Quantity"><input type="number" id="sp" min="0" step="any" placeholder="Rate ₹" required><input type="number" id="sd" min="0" step="any" placeholder="Discount ₹"><select id="pay" aria-label="Payment"><option>Cash</option><option>Online</option><option>Udhaar</option></select><input class="grow" id="cust" placeholder="Customer name (must for udhaar)"><button class="main">Sold</button></form>
+<h2>Upload a bill photo</h2><input type="file" id="photo" accept="image/*" disabled><div id="found"></div>
+</section>
+
+<section id="Order" hidden><h2>Order list: stock finishing</h2><p>Items with 2 or fewer pieces. Enter the new quantity when it arrives.</p><div class="sheet"><table><thead><tr><th>Item</th><th>Left</th><th>New qty</th><th></th></tr></thead><tbody id="order"></tbody></table></div></section>
+
+<section id="Monthly" hidden><h2>Monthly report</h2><p><input type="month" id="month" aria-label="Month"></p><p id="mSum"></p><h2>Selling most to least</h2><div class="sheet"><table><thead><tr><th>Item</th><th>Qty sold</th><th>Sale ₹</th><th>Profit</th></tr></thead><tbody id="mRows"></tbody></table></div><h2>Not sold this month</h2><p id="unsold"></p><p><button class="main" id="mdl" hidden>Download monthly report</button></p></section>
+
+<section id="Udhaar" hidden><h2>New udhaar</h2><form id="udh" class="row"><input class="grow" id="un" placeholder="Name" required><input class="grow" id="uw" placeholder="What was taken" required><input type="number" id="ua" placeholder="₹ due" min="1" required><button class="main">Add</button></form>
+<h2>Pending <span id="due"></span></h2><div class="sheet"><table><thead><tr><th>Name</th><th>Item</th><th>₹</th><th>Taken</th><th></th></tr></thead><tbody id="credit"></tbody></table></div></section>
+
+<section id="Profit" hidden><h2>Profit calculator</h2><div class="row"><input type="number" id="cb" placeholder="Buy ₹"><input type="number" id="cs" placeholder="Sell ₹"><input type="number" id="cq" placeholder="Qty" value="1"></div><h2 id="cr"></h2></section>
+
+<section id="Alerts" hidden><h2>Where should alerts go</h2><div class="row"><input class="grow" id="phone" inputmode="tel" placeholder="WhatsApp number with 91"><input class="grow" id="email" type="email" placeholder="Email"></div></section>
+</main><div id="toast" role="status"></div>
+<script src="app.js"></script></body></html>
